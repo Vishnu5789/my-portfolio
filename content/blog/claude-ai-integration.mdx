@@ -1,0 +1,68 @@
+---
+title: "Integrating Claude AI into Your Web Applications"
+date: "2025-03-10"
+excerpt: "A practical guide to adding conversational AI to your frontend apps using the Anthropic Claude API with Next.js API routes."
+coverImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=450&fit=crop"
+tags: ["AI", "Next.js", "Tutorial"]
+---
+
+Adding AI capabilities to web applications has never been more accessible. With the Anthropic Claude API and Next.js API routes, you can build intelligent features without managing complex infrastructure.
+
+## Architecture Overview
+
+The recommended pattern for frontend apps:
+
+1. **Client** sends user messages to your API route
+2. **API route** calls Claude with a system prompt and conversation history
+3. **Claude** responds with contextual, helpful answers
+4. **Client** renders the response with markdown support
+
+## Setting Up the API Route
+
+```typescript
+import Anthropic from "@anthropic-ai/sdk";
+
+const anthropic = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY,
+});
+
+export async function POST(request: Request) {
+  const { messages } = await request.json();
+
+  const response = await anthropic.messages.create({
+    model: "claude-sonnet-4-6",
+    max_tokens: 1024,
+    system: "Your system prompt here",
+    messages,
+  });
+
+  return Response.json({ message: response.content[0].text });
+}
+```
+
+## Crafting Effective System Prompts
+
+The system prompt is everything. Include:
+
+- **Context** about what the AI should know
+- **Boundaries** for what it should and shouldn't discuss
+- **Tone** matching your brand personality
+- **Fallback behavior** for off-topic questions
+
+## Security Considerations
+
+- Never expose your API key on the client
+- Rate limit your API route in production
+- Validate and sanitize user input
+- Keep conversation context bounded (last 10 messages is a good default)
+
+## UX Best Practices
+
+- Show a typing indicator while waiting
+- Support markdown in responses
+- Handle errors gracefully with user-friendly messages
+- Make the chat widget unobtrusive but discoverable
+
+## Conclusion
+
+AI integration doesn't require a backend team or ML expertise. With thoughtful prompt engineering and a simple API route, you can add genuinely useful AI features to any Next.js application.

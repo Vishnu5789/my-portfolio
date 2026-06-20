@@ -1,0 +1,38 @@
+---
+title: "Building Scalable React Applications with Next.js 15"
+date: "2025-05-15"
+excerpt: "Explore modern patterns for building production-ready React apps with the App Router, Server Components, and optimized data fetching strategies."
+coverImage: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&h=450&fit=crop"
+tags: ["React", "Next.js", "Architecture"]
+---
+
+Building scalable React applications requires more than just knowing the framework — it demands thoughtful architecture decisions that pay dividends as your application grows.
+
+## Why Next.js 15?
+
+Next.js 15 brings significant improvements to the developer experience with the App Router maturing into a production-ready solution. Server Components, streaming, and partial prerendering enable us to build faster applications with less client-side JavaScript.
+
+## Key Patterns
+
+### 1. Colocate Data with Components
+
+Keep data fetching close to where it's used. Server Components make this natural:
+
+```tsx
+async function ProjectList() {
+  const projects = await getProjects();
+  return <Grid projects={projects} />;
+}
+```
+
+### 2. Use Config Files for Static Data
+
+For portfolio sites and marketing pages, local TypeScript config files beat databases every time. They're type-safe, version-controlled, and require zero infrastructure.
+
+### 3. Optimize Images and Fonts
+
+Always use `next/image` and `next/font`. The performance gains are automatic and substantial.
+
+## Conclusion
+
+The best architecture is the simplest one that meets your needs. Start with local config, add a CMS only when non-developers need to edit content, and reach for a database only when you have dynamic user-generated data.

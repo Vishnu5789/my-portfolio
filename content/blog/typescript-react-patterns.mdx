@@ -1,0 +1,61 @@
+---
+title: "Mastering TypeScript for React Developers"
+date: "2025-02-18"
+excerpt: "Advanced TypeScript patterns that will level up your React code — from generic components to discriminated unions and beyond."
+coverImage: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&h=450&fit=crop"
+tags: ["TypeScript", "React", "Best Practices"]
+---
+
+TypeScript and React are a powerful combination when used well. Here are the patterns I reach for daily in production codebases.
+
+## Typed Config Files
+
+One of the best uses of TypeScript in a portfolio or marketing site is typed configuration:
+
+```typescript
+export interface Project {
+  id: string;
+  title: string;
+  technologies: string[];
+  featured: boolean;
+}
+
+export const projects: Project[] = [
+  // Fully type-checked data
+];
+```
+
+This gives you autocomplete when editing content and catches typos at build time.
+
+## Component Props with Variants
+
+Use `class-variance-authority` with TypeScript for type-safe component variants:
+
+```typescript
+const buttonVariants = cva("base-styles", {
+  variants: {
+    variant: {
+      default: "bg-primary",
+      ghost: "bg-transparent",
+    },
+  },
+});
+```
+
+## Discriminated Unions for State
+
+Model complex UI state with discriminated unions instead of boolean flags:
+
+```typescript
+type FormState =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "success"; data: Response }
+  | { status: "error"; message: string };
+```
+
+TypeScript will narrow the type in each branch, eliminating an entire class of runtime errors.
+
+## Takeaway
+
+TypeScript isn't about adding ceremony — it's about catching bugs before your users do. Invest in good types at your data boundaries (config files, API responses, form state) and let inference handle the rest.
