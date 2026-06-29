@@ -83,11 +83,23 @@ export function HeroSection() {
                 <Sparkles className="h-4 w-4 text-primary" />
               </motion.span>
               <span className="text-muted-foreground">
-                Available for new opportunities
+                {profile.contact.availabilityMessage}
               </span>
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+                <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${
+                  profile.contact.availability === "available"
+                    ? "bg-green-400"
+                    : profile.contact.availability === "limited"
+                    ? "bg-yellow-400"
+                    : "bg-red-400"
+                }`} />
+                <span className={`relative inline-flex h-2 w-2 rounded-full ${
+                  profile.contact.availability === "available"
+                    ? "bg-green-500"
+                    : profile.contact.availability === "limited"
+                    ? "bg-yellow-500"
+                    : "bg-red-500"
+                }`} />
               </span>
             </motion.div>
 
