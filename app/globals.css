@@ -139,7 +139,13 @@
       0 0 48px hsl(var(--primary) / 0.22),
       0 20px 60px hsl(224 30% 4% / 0.55),
       inset 0 1px 0 hsl(var(--foreground) / 0.12);
-    transform: translateY(-4px);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .glass-card-hover:hover {
+      transform: none;
+    }
   }
 
   .text-gradient {
@@ -168,7 +174,7 @@
   }
 
   .section-padding {
-    @apply px-4 py-24 sm:px-6 lg:px-8 lg:py-32;
+    @apply px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20;
   }
 
   .container-max {
@@ -392,6 +398,14 @@
 @media (prefers-reduced-motion: reduce) {
   .mesh-blob {
     animation: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .mesh-blob {
+    animation: none !important;
+    filter: blur(50px);
+    opacity: 0.15 !important;
   }
 }
 
